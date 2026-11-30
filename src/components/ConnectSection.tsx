@@ -117,10 +117,10 @@ export const ConnectSection: React.FC = () => {
 
                 <div className="py-4 space-y-1.5">
                   <dt className="text-xs text-[#A1A1AA]">Email</dt>
-                  <dd className="flex items-center justify-between gap-3">
+                  <dd className="flex flex-wrap items-center justify-between gap-2">
                     <a
                       href={`mailto:${BRAND_INFO.email}`}
-                      className="text-base font-medium text-white hover:text-[#00B8FF] transition-colors break-all"
+                      className="text-sm sm:text-base font-medium text-white hover:text-[#00B8FF] transition-colors whitespace-nowrap"
                     >
                       {BRAND_INFO.email}
                     </a>
@@ -142,20 +142,6 @@ export const ConnectSection: React.FC = () => {
                         </>
                       )}
                     </button>
-                  </dd>
-                </div>
-
-                <div className="py-4 space-y-1">
-                  <dt className="text-xs text-[#A1A1AA]">WhatsApp</dt>
-                  <dd>
-                    <a
-                      href={BRAND_INFO.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-base font-medium text-white hover:text-[#25D366] transition-colors tabular-nums"
-                    >
-                      {BRAND_INFO.whatsappNumber}
-                    </a>
                   </dd>
                 </div>
 

@@ -36,7 +36,7 @@ export const HeroSection: React.FC = () => {
           className="max-w-3xl space-y-6"
         >
           <p className="text-xs sm:text-sm font-medium tracking-[0.14em] uppercase text-[#A1A1AA]">
-            Independent Music Brand
+            Independent Artist
           </p>
 
           <div className="space-y-3">

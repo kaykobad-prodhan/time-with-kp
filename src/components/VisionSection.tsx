@@ -4,12 +4,10 @@ import { BRAND_INFO } from '../config/platforms';
 
 const CREATIVE_CREDITS = [
   { role: 'Artist / Music Brand', value: BRAND_INFO.name },
-  { role: 'Creative Lead', value: BRAND_INFO.fullName },
   {
     role: 'Original Lyrics, Tunes & Concepts',
     value: BRAND_INFO.creativeCreditsName,
   },
-  { role: 'KP', value: BRAND_INFO.fullName },
 ] as const;
 
 export const VisionSection: React.FC = () => {

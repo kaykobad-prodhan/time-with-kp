@@ -76,17 +76,6 @@ export const AboutSection: React.FC = () => {
                   );
                 })}
               </svg>
-
-              <div className="pt-2 border-t border-white/10 grid grid-cols-2 gap-4 text-xs">
-                <div>
-                  <span className="block text-[#A1A1AA]">Brand Name</span>
-                  <span className="mt-1 block font-medium text-white">{BRAND_INFO.name}</span>
-                </div>
-                <div>
-                  <span className="block text-[#A1A1AA]">KP Meaning</span>
-                  <span className="mt-1 block font-medium text-white">{BRAND_INFO.fullName}</span>
-                </div>
-              </div>
             </div>
           </div>
 
