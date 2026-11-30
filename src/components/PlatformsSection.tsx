@@ -13,87 +13,101 @@ const FeaturedPlatformCard: React.FC<{ platform: MusicPlatform; index: number }>
   index,
 }) => {
   const isSpotify = platform.id === 'spotify';
+  const shortDescription = isSpotify ? 'Stream our music' : 'Watch official videos';
+  const shortCta = isSpotify ? 'LISTEN NOW' : 'WATCH NOW';
 
   return (
     <motion.a
       href={platform.url}
       target="_blank"
       rel="noopener noreferrer"
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.55, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex flex-col justify-between min-h-[290px] sm:min-h-[320px] p-8 sm:p-10 rounded-2xl bg-[#151515] border border-white/12 hover:border-white/30 transition-all duration-200 overflow-hidden"
+      transition={{ duration: 0.5, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.99 }}
+      className="group relative flex flex-col justify-between p-5 sm:p-8 rounded-2xl bg-[#161618] border border-white/10 hover:border-white/25 transition-colors duration-200 overflow-hidden"
     >
-      {/* Selective subtle brand glow on hover */}
-      <div
+      {/* Subtle animated brand glow */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full opacity-15 group-hover:opacity-30 blur-3xl transition-opacity duration-300"
+        animate={{ opacity: [0.08, 0.16, 0.08], scale: [1, 1.08, 1] }}
+        transition={{
+          duration: 4,
+          repeat: Infinity,
+          delay: index * 0.8,
+          ease: 'easeInOut',
+        }}
+        className="pointer-events-none absolute -top-16 -right-16 w-44 h-44 rounded-full blur-3xl group-hover:opacity-30 transition-opacity duration-300"
         style={{ backgroundColor: platform.accentColor }}
       />
 
-      <div className="relative z-10 flex items-start justify-between gap-4">
-        <div className="relative">
-          {/* Animated acoustic ring behind featured platform logo */}
+      <div className="relative z-10 space-y-4 sm:space-y-5">
+        {/* Animated Featured Platform Logo */}
+        <div className="relative inline-flex items-center justify-center">
           <motion.span
             aria-hidden="true"
-            animate={{ scale: [1, 1.24, 1], opacity: [0.32, 0, 0.32] }}
+            animate={{ scale: [1, 1.35, 1], opacity: [0.35, 0, 0.35] }}
             transition={{
-              duration: 3.2,
+              duration: 2.8,
               repeat: Infinity,
               delay: index * 0.6,
               ease: 'easeInOut',
             }}
-            className="pointer-events-none absolute inset-0 rounded-xl border"
-            style={{ borderColor: platform.accentColor }}
+            className="pointer-events-none absolute inset-0 rounded-full blur-sm"
+            style={{ backgroundColor: platform.accentColor }}
           />
           <motion.div
-            animate={{ y: [0, -3, 0], scale: [1, 1.04, 1] }}
+            animate={{ y: [0, -4, 0], scale: [1, 1.07, 1] }}
             transition={{
-              duration: 3.2,
+              duration: 2.8,
               repeat: Infinity,
               delay: index * 0.6,
               ease: 'easeInOut',
             }}
-            whileHover={{ scale: 1.12, rotate: [0, -4, 4, 0] }}
-            className="relative w-14 h-14 rounded-xl bg-[#080808] border border-white/10 flex items-center justify-center"
+            className="relative transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3"
             style={{ color: platform.accentColor }}
           >
-            <PlatformLogo id={platform.id} className="w-8 h-8" />
+            <PlatformLogo id={platform.id} className="w-8 h-8 sm:w-10 sm:h-10" />
           </motion.div>
         </div>
 
-        <span className="text-xs font-medium tracking-[0.12em] uppercase text-[#A1A1AA]">
-          Featured Platform
-        </span>
+        <div className="space-y-1.5">
+          <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+            {platform.name}
+          </h3>
+          <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+            {shortDescription}
+          </p>
+        </div>
       </div>
 
-      <div className="relative z-10 mt-8 space-y-3">
-        <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
-          {platform.name}
-        </h3>
-        <p className="text-sm sm:text-base text-[#A1A1AA] max-w-md leading-relaxed">
-          {platform.description}
-        </p>
-      </div>
-
-      <div className="relative z-10 mt-8 pt-6 border-t border-white/10 flex items-center justify-between gap-4">
-        <span
-          className={`inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg text-xs sm:text-sm font-bold tracking-[0.08em] uppercase whitespace-nowrap transition-transform duration-200 group-hover:translate-x-0.5 ${
-            isSpotify
-              ? 'bg-[#1DB954] text-[#080808]'
-              : 'bg-[#FF0033] text-white'
-          }`}
+      <div className="relative z-10 mt-5 sm:mt-7 space-y-3 sm:space-y-4">
+        {/* Clean unboxed Featured label */}
+        <p
+          className="text-xs font-medium tracking-[0.06em]"
+          style={{ color: isSpotify ? '#34D399' : '#F87171' }}
         >
-          <span>{platform.ctaLabel}</span>
-          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-        </span>
+          Featured
+        </p>
+
+        <div
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold tracking-[0.08em] uppercase whitespace-nowrap"
+          style={{ color: platform.accentColor }}
+        >
+          <span>{shortCta}</span>
+          <ArrowUpRight
+            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </div>
       </div>
     </motion.a>
   );
 };
 
-const AdditionalPlatformCard: React.FC<{ platform: MusicPlatform; index: number }> = ({
+const MorePlatformTile: React.FC<{ platform: MusicPlatform; index: number }> = ({
   platform,
   index,
 }) => {
@@ -102,62 +116,61 @@ const AdditionalPlatformCard: React.FC<{ platform: MusicPlatform; index: number 
       href={platform.url}
       target="_blank"
       rel="noopener noreferrer"
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 14, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-      className="group flex flex-col justify-between min-h-[205px] p-6 rounded-xl bg-[#151515] border border-white/10 hover:border-white/25 transition-all duration-200 hover:-translate-y-0.5"
+      transition={{
+        duration: 0.45,
+        delay: 0.08 + index * 0.06,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      whileHover={{ y: -3, scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      className="group relative flex flex-col items-center justify-center text-center gap-2.5 sm:gap-3 px-3 py-5 sm:px-5 sm:py-6 rounded-xl bg-[#111113] hover:bg-[#161619] border border-white/10 hover:border-white/25 transition-colors duration-200"
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="relative">
-          <motion.span
-            aria-hidden="true"
-            animate={{ scale: [1, 1.2, 1], opacity: [0.24, 0, 0.24] }}
-            transition={{
-              duration: 3.4,
-              repeat: Infinity,
-              delay: index * 0.45,
-              ease: 'easeInOut',
-            }}
-            className="pointer-events-none absolute inset-0 rounded-lg border"
-            style={{ borderColor: platform.accentColor }}
-          />
-          <motion.div
-            animate={{ y: [0, -2.5, 0], scale: [1, 1.05, 1] }}
-            transition={{
-              duration: 3.4,
-              repeat: Infinity,
-              delay: index * 0.45,
-              ease: 'easeInOut',
-            }}
-            whileHover={{ scale: 1.14, rotate: [0, -6, 6, 0] }}
-            className="relative w-11 h-11 rounded-lg bg-[#080808] border border-white/10 flex items-center justify-center"
-            style={{ color: platform.accentColor }}
-          >
-            <PlatformLogo id={platform.id} className="w-6 h-6" />
-          </motion.div>
-        </div>
-
-        <ArrowUpRight
-          className="w-4 h-4 text-[#A1A1AA] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
+      {/* Animated Platform Logo */}
+      <div className="relative flex items-center justify-center">
+        <motion.span
           aria-hidden="true"
+          animate={{ scale: [0.95, 1.35, 0.95], opacity: [0, 0.22, 0] }}
+          transition={{
+            duration: 3.2,
+            repeat: Infinity,
+            delay: index * 0.35,
+            ease: 'easeInOut',
+          }}
+          className="pointer-events-none absolute w-8 h-8 rounded-full blur-md"
+          style={{ backgroundColor: platform.accentColor }}
         />
+        <motion.div
+          animate={{ y: [0, -3, 0], scale: [1, 1.08, 1] }}
+          transition={{
+            duration: 3.2,
+            repeat: Infinity,
+            delay: index * 0.35,
+            ease: 'easeInOut',
+          }}
+          className="relative text-white group-hover:scale-115 transition-transform duration-200"
+        >
+          <span
+            className="block transition-colors duration-200 group-hover:opacity-0"
+            aria-hidden="true"
+          >
+            <PlatformLogo id={platform.id} className="w-6 h-6 sm:w-7 sm:h-7" />
+          </span>
+          <span
+            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+            style={{ color: platform.accentColor }}
+            aria-hidden="true"
+          >
+            <PlatformLogo id={platform.id} className="w-6 h-6 sm:w-7 sm:h-7" />
+          </span>
+        </motion.div>
       </div>
 
-      <div className="mt-5 space-y-1.5">
-        <h3 className="font-display text-lg font-semibold tracking-tight text-white">
-          {platform.name}
-        </h3>
-        <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
-          {platform.description}
-        </p>
-      </div>
-
-      <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-        <span className="text-xs font-semibold tracking-[0.08em] uppercase text-white group-hover:text-[#00B8FF] transition-colors">
-          {platform.ctaLabel}
-        </span>
-      </div>
+      <span className="font-display text-xs sm:text-sm font-medium text-white/90 group-hover:text-white transition-colors leading-tight">
+        {platform.name}
+      </span>
     </motion.a>
   );
 };
@@ -168,43 +181,47 @@ export const PlatformsSection: React.FC = () => {
       id="music-platforms"
       className="py-12 sm:py-16 bg-[#080808] border-t border-white/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-3xl space-y-3"
+          className="rounded-3xl bg-[#0D0D0F] border border-white/10 p-5 sm:p-10 lg:p-12"
         >
-          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#00B8FF]">
-            Official Distribution
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.06] [text-wrap:balance]">
-            DISCOVER OUR MUSIC
-          </h2>
-          <p className="font-display text-xl sm:text-2xl font-medium text-white/90 tracking-tight">
-            Listen to Time with KP on Your Favourite Platforms.
-          </p>
-          <p className="text-base text-[#A1A1AA] leading-relaxed max-w-2xl">
-            Your favourite music, wherever you listen. Discover, stream, watch and follow Time
-            with KP across leading music and social platforms.
-          </p>
+          {/* Centered Header */}
+          <div className="text-center max-w-2xl mx-auto space-y-2.5">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-white leading-tight [text-wrap:balance]">
+              DISCOVER OUR MUSIC
+            </h2>
+            <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+              Listen to Time with KP on your favourite platforms.
+            </p>
+          </div>
+
+          {/* Featured Side-by-Side Platforms: Spotify & YouTube */}
+          <div className="mt-7 sm:mt-9 grid grid-cols-2 gap-3.5 sm:gap-6">
+            {FEATURED_PLATFORMS.map((platform, idx) => (
+              <FeaturedPlatformCard key={platform.id} platform={platform} index={idx} />
+            ))}
+          </div>
+
+          {/* Subtle Divider */}
+          <div className="my-7 sm:my-9 border-t border-white/10" />
+
+          {/* More Platforms */}
+          <div className="space-y-4 sm:space-y-5">
+            <h3 className="font-display text-lg sm:text-xl font-semibold tracking-tight text-white">
+              More platforms
+            </h3>
+
+            <div className="grid grid-cols-2 min-[380px]:grid-cols-3 gap-3 sm:gap-4">
+              {ADDITIONAL_PLATFORMS.map((platform, idx) => (
+                <MorePlatformTile key={platform.id} platform={platform} index={idx} />
+              ))}
+            </div>
+          </div>
         </motion.div>
-
-        {/* Featured Platforms: Spotify & YouTube (2x Visual Prominence) */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {FEATURED_PLATFORMS.map((platform, idx) => (
-            <FeaturedPlatformCard key={platform.id} platform={platform} index={idx} />
-          ))}
-        </div>
-
-        {/* Additional Platforms Grid (6 active platforms in balanced 3x2 grid) */}
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {ADDITIONAL_PLATFORMS.map((platform, idx) => (
-            <AdditionalPlatformCard key={platform.id} platform={platform} index={idx} />
-          ))}
-        </div>
       </div>
     </section>
   );

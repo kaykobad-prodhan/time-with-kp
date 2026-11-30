@@ -34,6 +34,7 @@ export const BRAND_INFO = {
   whatsappUrl: 'https://wa.me/8801830703553',
   artworkPath: '/assets/aistudio/IMG-20261012-WA0008_03a44179.jpg',
   bannerPath: '/assets/aistudio/IMG-20261012-WA0007_789fb45c.jpg',
+  artistPhotoPath: '/assets/aistudio/915793327_29143753011933691_1555286151144658504_n_0173e278.jpg',
   youtubeChannelUrl: 'https://youtube.com/@timewithkp',
 } as const;
 

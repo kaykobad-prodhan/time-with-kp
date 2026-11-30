@@ -26,10 +26,7 @@ export const VisionSection: React.FC = () => {
         >
           {/* Left: Brand Philosophy Statement */}
           <div className="lg:col-span-7 space-y-8">
-            <div className="space-y-4">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#00B8FF]">
-                Creative Vision
-              </p>
+            <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.06] [text-wrap:balance]">
                 THE VISION BEHIND THE MUSIC
               </h2>
@@ -64,19 +61,82 @@ export const VisionSection: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Minimalist Vinyl Disc SVG */}
-                <svg
-                  viewBox="0 0 72 72"
-                  className="w-16 h-16 shrink-0"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <circle cx="36" cy="36" r="34" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
-                  <circle cx="36" cy="36" r="27" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-                  <circle cx="36" cy="36" r="20" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-                  <circle cx="36" cy="36" r="11" fill="#080808" stroke="#00B8FF" strokeWidth="1.5" />
-                  <circle cx="36" cy="36" r="2.5" fill="#FFFFFF" />
-                </svg>
+                {/* Animated Minimalist Vinyl Disc SVG */}
+                <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                  {/* Expanding acoustic ripple */}
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ scale: [0.55, 1.25], opacity: [0.6, 0] }}
+                    transition={{
+                      duration: 2.6,
+                      repeat: Infinity,
+                      ease: 'easeOut',
+                    }}
+                    className="pointer-events-none absolute inset-0 rounded-full border border-[#00B8FF]/60"
+                  />
+
+                  <motion.svg
+                    viewBox="0 0 72 72"
+                    className="w-16 h-16 shrink-0"
+                    fill="none"
+                    aria-hidden="true"
+                    animate={{ rotate: 360 }}
+                    transition={{
+                      duration: 10,
+                      repeat: Infinity,
+                      ease: 'linear',
+                    }}
+                  >
+                    {/* Base vinyl grooves */}
+                    <circle cx="36" cy="36" r="34" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
+                    <circle
+                      cx="36"
+                      cy="36"
+                      r="34"
+                      stroke="rgba(0,184,255,0.45)"
+                      strokeWidth="1.25"
+                      strokeDasharray="18 54 12 40"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="36" cy="36" r="27" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+                    <circle
+                      cx="36"
+                      cy="36"
+                      r="27"
+                      stroke="rgba(255,255,255,0.38)"
+                      strokeWidth="1"
+                      strokeDasharray="24 62"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="36" cy="36" r="20" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+                    <circle
+                      cx="36"
+                      cy="36"
+                      r="20"
+                      stroke="rgba(0,184,255,0.35)"
+                      strokeWidth="1"
+                      strokeDasharray="10 38"
+                      strokeLinecap="round"
+                    />
+                  </motion.svg>
+
+                  {/* Pulsing Electric Blue Center Ring & Spindle */}
+                  <motion.svg
+                    viewBox="0 0 72 72"
+                    className="pointer-events-none absolute inset-0 w-16 h-16"
+                    fill="none"
+                    aria-hidden="true"
+                    animate={{ scale: [1, 1.07, 1] }}
+                    transition={{
+                      duration: 2.6,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                  >
+                    <circle cx="36" cy="36" r="11" fill="#080808" stroke="#00B8FF" strokeWidth="1.75" />
+                    <circle cx="36" cy="36" r="2.5" fill="#FFFFFF" />
+                  </motion.svg>
+                </div>
               </div>
 
               <dl className="divide-y divide-white/10">

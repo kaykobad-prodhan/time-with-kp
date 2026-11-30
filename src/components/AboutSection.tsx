@@ -32,15 +32,15 @@ export const AboutSection: React.FC = () => {
               <div className="flex items-center gap-5">
                 <div className="relative w-20 h-20 rounded-full overflow-hidden border border-white/15 shrink-0 bg-[#080808]">
                   <img
-                    src={BRAND_INFO.artworkPath}
-                    alt="TIME WITH KP official emblem"
+                    src={BRAND_INFO.artistPhotoPath}
+                    alt="Kaykobad Prodhan Nipu — Creative Lead of TIME WITH KP"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <div className="min-w-0">
                   <p className="font-display text-lg font-bold tracking-tight text-white">
-                    {BRAND_INFO.fullName}
+                    {BRAND_INFO.creativeCreditsName}
                   </p>
                   <p className="text-sm text-[#A1A1AA] mt-0.5">
                     Creative Lead · Lyrics, Tunes & Concepts
@@ -48,30 +48,58 @@ export const AboutSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Acoustic Groove Visual Divider */}
+              {/* Animated Music Equalizer Waveform */}
               <svg
                 viewBox="0 0 360 44"
                 className="w-full h-11 text-white/25"
                 fill="none"
                 aria-hidden="true"
               >
-                <line x1="0" y1="22" x2="360" y2="22" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" />
+                <line
+                  x1="0"
+                  y1="22"
+                  x2="360"
+                  y2="22"
+                  stroke="currentColor"
+                  strokeOpacity="0.35"
+                  strokeWidth="1"
+                />
                 {[
-                  18, 28, 12, 34, 22, 38, 16, 30, 42, 24, 14, 36, 20, 40, 26, 15,
+                  18, 28, 12, 34, 22, 38, 16, 30, 40, 24, 14, 36, 20, 38, 26, 15,
                   32, 22, 36, 18, 28, 12, 24, 16,
                 ].map((height, idx) => {
                   const x = 14 + idx * 14;
                   const y = 22 - height / 2;
+                  const isAccent = idx % 5 === 2;
+                  const minScale = 0.28 + (idx % 3) * 0.08;
+                  const midScale = 0.65 + (idx % 4) * 0.1;
+                  const duration = 1.05 + (idx % 5) * 0.16;
+
                   return (
-                    <rect
+                    <motion.rect
                       key={idx}
                       x={x}
                       y={y}
                       width="3"
                       height={height}
                       rx="1.5"
-                      fill={idx % 5 === 2 ? '#00B8FF' : 'currentColor'}
-                      fillOpacity={idx % 5 === 2 ? '0.85' : '0.45'}
+                      fill={isAccent ? '#00B8FF' : 'currentColor'}
+                      style={{
+                        transformBox: 'fill-box',
+                        transformOrigin: 'center',
+                      }}
+                      animate={{
+                        scaleY: [minScale, 1.05, midScale, 0.92, minScale],
+                        opacity: isAccent
+                          ? [0.65, 1, 0.78, 0.95, 0.65]
+                          : [0.32, 0.72, 0.45, 0.65, 0.32],
+                      }}
+                      transition={{
+                        duration,
+                        repeat: Infinity,
+                        delay: idx * 0.07,
+                        ease: 'easeInOut',
+                      }}
                     />
                   );
                 })}
